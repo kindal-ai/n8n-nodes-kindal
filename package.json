@@ -1,0 +1,57 @@
+{
+    "name": "n8n-nodes-kindal",
+    "version": "0.1.0",
+    "description": "Kindal for n8n: get new briefs from the sources you follow and turn them into articles, newsletters and posts.",
+    "license": "MIT",
+    "homepage": "https://kindal.ai",
+    "keywords": [
+        "n8n-community-node-package",
+        "kindal",
+        "content",
+        "ai",
+        "newsletter",
+        "briefing"
+    ],
+    "author": {
+        "name": "Kindal",
+        "email": "hello@kindal.ai",
+        "url": "https://kindal.ai"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/kindal-ai/n8n-nodes-kindal.git"
+    },
+    "scripts": {
+        "build": "n8n-node build",
+        "build:watch": "tsc --watch",
+        "dev": "n8n-node dev",
+        "lint": "n8n-node lint",
+        "lint:fix": "n8n-node lint --fix",
+        "release": "n8n-node release",
+        "prepublishOnly": "n8n-node prerelease"
+    },
+    "files": [
+        "dist"
+    ],
+    "n8n": {
+        "n8nNodesApiVersion": 1,
+        "strict": true,
+        "credentials": [
+            "dist/credentials/KindalApi.credentials.js"
+        ],
+        "nodes": [
+            "dist/nodes/Kindal/Kindal.node.js",
+            "dist/nodes/KindalTrigger/KindalTrigger.node.js"
+        ]
+    },
+    "devDependencies": {
+        "@n8n/node-cli": "*",
+        "eslint": "9.32.0",
+        "prettier": "3.6.2",
+        "release-it": "^21.1.0",
+        "typescript": "5.9.2"
+    },
+    "peerDependencies": {
+        "n8n-workflow": "*"
+    }
+}

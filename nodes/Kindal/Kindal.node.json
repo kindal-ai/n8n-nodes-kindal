@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-kindal.kindal",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Productivity"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://kindal.ai/docs/api" }],
+		"primaryDocumentation": [{ "url": "https://kindal.ai/docs/api" }]
+	}
+}
