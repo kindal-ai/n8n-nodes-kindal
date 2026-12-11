@@ -44,6 +44,7 @@ export class KindalTrigger implements INodeType {
 					{ name: 'Notable', value: 'notable' },
 					{ name: 'Routine', value: 'routine' },
 				],
+				required: true,
 				default: 'notable',
 				displayOptions: { show: { event: ['brief'] } },
 			},
@@ -59,22 +60,32 @@ export class KindalTrigger implements INodeType {
 					{ name: 'X Post', value: 'tweet' },
 					{ name: 'X Thread', value: 'thread' },
 				],
+				required: true,
 				default: '',
 				displayOptions: { show: { event: ['content'] } },
 			},
 			{
-				displayName: 'Source ID',
-				name: 'sourceId',
-				type: 'string',
-				default: '',
-				description: 'Only this source. Empty means all your sources.',
+				displayName: 'Options',
+				name: 'options',
+				type: 'collection',
+				placeholder: 'Add Option',
+				default: {},
+				options: [
+					{
+						displayName: 'Source ID',
+						name: 'sourceId',
+						type: 'string',
+						default: '',
+						description: 'Only this source. Empty means all your sources.',
+					},
+				],
 			},
 		],
 	};
 
 	async poll(this: IPollFunctions): Promise<INodeExecutionData[][] | null> {
 		const event = this.getNodeParameter('event') as string;
-		const sourceId = this.getNodeParameter('sourceId', '') as string;
+		const sourceId = this.getNodeParameter('options.sourceId', '') as string;
 		const state = this.getWorkflowStaticData('node');
 		const manual = this.getMode() === 'manual';
 		const qs: IDataObject = { limit: manual ? 1 : 50 };

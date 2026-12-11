@@ -173,6 +173,7 @@ export class Kindal implements INodeType {
 				name: 'format',
 				type: 'options',
 				options: FORMATS,
+				required: true,
 				default: 'article',
 				displayOptions: { show: { resource: ['content'], operation: ['create'] } },
 				routing: { send: { type: 'body', property: 'format' } },
