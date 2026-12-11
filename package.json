@@ -1,6 +1,6 @@
 {
     "name": "n8n-nodes-kindal",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Kindal for n8n: get new briefs from the sources you follow and turn them into articles, newsletters and posts.",
     "license": "MIT",
     "homepage": "https://kindal.ai",

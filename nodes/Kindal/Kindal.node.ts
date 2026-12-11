@@ -30,7 +30,7 @@ export class Kindal implements INodeType {
 		credentials: [{ name: 'kindalApi', required: true }],
 		requestDefaults: {
 			baseURL: 'https://app.kindal.ai/api/v1',
-			headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+			headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Kindal-Client': 'n8n' },
 		},
 		properties: [
 			{

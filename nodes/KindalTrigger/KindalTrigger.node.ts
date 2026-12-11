@@ -107,6 +107,7 @@ export class KindalTrigger implements INodeType {
 			method: 'GET',
 			url: `${BASE}/${event === 'brief' ? 'briefs' : 'content'}`,
 			qs,
+			headers: { 'X-Kindal-Client': 'n8n' },
 			json: true,
 		})) as { data?: IDataObject[] };
 		const items = res.data ?? [];
