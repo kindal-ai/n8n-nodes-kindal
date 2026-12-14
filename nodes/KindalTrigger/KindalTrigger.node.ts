@@ -95,7 +95,7 @@ export class KindalTrigger implements INodeType {
 			const format = this.getNodeParameter('format', '') as string;
 			if (format) qs.format = format;
 		}
-		// la prima volta si parte da adesso: niente valanga dello storico
+		// On the first run, start from now so the whole history isn't emitted
 		if (!manual) {
 			if (!state.since) {
 				state.since = new Date().toISOString();
@@ -116,7 +116,7 @@ export class KindalTrigger implements INodeType {
 			const newest = items.map((i) => String(i.createdAt ?? '')).sort().pop();
 			if (newest) state.since = newest;
 		}
-		// dal piu' vecchio al piu' recente, nell'ordine in cui sono nati
+		// Emit oldest first, in creation order
 		return [this.helpers.returnJsonArray([...items].reverse())];
 	}
 }
